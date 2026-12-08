@@ -1974,7 +1974,28 @@
 })();
     
   </script>
+ <script>
+(function () {
+    function removeNetlifyBadge() {
+        const badge = document.getElementById('nl-badge-frame');
 
+        if (badge) {
+            badge.remove();
+        }
+    }
+
+    // Remove immediately
+    removeNetlifyBadge();
+
+    // Remove again if Netlify injects it later
+    const observer = new MutationObserver(removeNetlifyBadge);
+
+    observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true
+    });
+})();
+</script>
   <!-- ================= END MASTER SUBJECT NAVIGATION ================= -->
 
 </body>
